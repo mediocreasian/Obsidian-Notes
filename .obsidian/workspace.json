@@ -1,0 +1,249 @@
+{
+  "main": {
+    "id": "c1f14ca435d335c4",
+    "type": "split",
+    "children": [
+      {
+        "id": "4a54e945560f92c9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "13e53e69e7067023",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "d5551d188f6533e1",
+    "type": "split",
+    "children": [
+      {
+        "id": "c892bbbc0f857489",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "818a57a61a4c8460",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "18f2f13eccf83f29",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "Pasted image 20261011202702",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "962c2f0e042584e5",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 701.5
+  },
+  "right": {
+    "id": "b7b1f07d78f8e3e8",
+    "type": "split",
+    "children": [
+      {
+        "id": "6e0c91d4be0fde8b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "312faece80e17363",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "SystemDesign/System Design Alex Xu.md",
+                "collapseAll": true,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "b5c3554171a304d5",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "SpringBoot/Untitled.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "5c190154c21c7102",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "2a7e9fad499791c0",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "5497ff68a932b7d5",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "b9078487de174bed",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "obsidian-git:Open Git source control": false
+    }
+  },
+  "active": "13e53e69e7067023",
+  "lastOpenFiles": [
+    "Untitled.base",
+    "Notes/Alex Xu System Design Interview/Chapter 9 — Design a Web Crawler.md",
+    "Notes/Alex Xu System Design Interview/Chapter 8 — Design a URL Shortener.md",
+    "Notes/Alex Xu System Design Interview/Chapter 10 — Design a Notification System.md",
+    "DSA.md",
+    "ACIRT RoadMap.md",
+    "Notes/DSA/quickSort.md",
+    "System Design Alex Xu.md",
+    "Notes/Alex Xu System Design Interview/Chapter 11 — Design a News Feed System.md",
+    "Savings.md",
+    "SpringBoot Notes.md",
+    "images/Pasted image 20261122231917.png",
+    "images/Pasted image 20261122231938.png",
+    "images/Pasted image 20261121150649.png",
+    "images/Pasted image 20261122230438.png",
+    "images/Pasted image 20261122230437.png",
+    "images/Pasted image 20261122230427.png",
+    "images/Pasted image 20261122230425.png",
+    "images/Pasted image 20261122230332.png",
+    "Notes/Alex Xu System Design Interview/Chapter 1 — Scale From Zero to Millions of Users.md",
+    "Notes/Alex Xu System Design Interview/Chapter 2 — Back-of-the-Envelope Estimation.md",
+    "Notes/Alex Xu System Design Interview/Chapter 3 — A Framework for System Design Interviews.md",
+    "Notes/Alex Xu System Design Interview/Chapter 4 — Design a Rate Limiter.md",
+    "Notes/Alex Xu System Design Interview/Chapter 5 — Design Consistent Hashing.md",
+    "Notes/Alex Xu System Design Interview/Chapter 7 — Design a Unique ID Generator in Distributed Systems.md",
+    "Notes/DSA/Divide & Conquer Algorithm.md",
+    "Notes/DSA/bfs.md",
+    "Notes/DSA/dfs.md",
+    "Notes/DSA/mergeSort.md",
+    "Notes/SpringBoot/Apache Tomcat, TCP and HTTP Request Processing.md",
+    "Notes/SpringBoot/Distributed Tracing and OkHttp Trace Propagation.md",
+    "Notes/SpringBoot/Hibernate Dirty Checking & Flushing.md",
+    "Notes/SpringBoot/Hibernate Optimization - @Transactional(ReadOnly = true).md",
+    "Notes/SpringBoot/OSI Model — Understanding HTTP vs TCP.md",
+    "images/Pasted image 20261106175318.png",
+    "images/Pasted image 20261119225710.png",
+    "Untitled",
+    "Notes/Alex Xu System Design Interview/Attachments",
+    "images",
+    "Notes/SpringBoot/Untitled",
+    "SystemDesign/Random Learning",
+    "Notes",
+    "SystemDesign/Alex Xu System Design Interview/Untitled.canvas",
+    "Notes/Alex Xu System Design Interview",
+    "Untitled.canvas",
+    "Untitled 2.canvas",
+    "Untitled 1.canvas",
+    "DSA/img",
+    "images/Attachments"
+  ]
+}

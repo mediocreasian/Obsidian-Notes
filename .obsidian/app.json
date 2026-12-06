@@ -1,0 +1,16 @@
+{
+  "promptDelete": false,
+  "alwaysUpdateLinks": true,
+  "showLineNumber": false,
+  "livePreview": true,
+  "defaultViewMode": "source",
+  "newFileLocation": "root",
+  "attachmentFolderPath": "./Attachments",
+  "showInlineTitle": false,
+  "pdfExportSettings": {
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  }
+}
