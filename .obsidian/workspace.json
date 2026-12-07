@@ -11,10 +11,14 @@
             "id": "13e53e69e7067023",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "FinDoc — Bank Statement Processing Agent.md",
+                "mode": "preview",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "FinDoc — Bank Statement Processing Agent"
             }
           }
         ]
@@ -51,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "Pasted image 20261011202702",
+                "query": "[\"tags\"]",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -79,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 701.5
+    "width": 367.5
   },
   "right": {
     "id": "b7b1f07d78f8e3e8",
@@ -157,6 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "FinDoc — Bank Statement Processing Agent.md",
                 "followCursor": true,
                 "showSearch": false,
                 "searchQuery": ""
@@ -194,19 +199,20 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "13e53e69e7067023",
+  "active": "b9078487de174bed",
   "lastOpenFiles": [
+    "FinDoc — Bank Statement Processing Agent.md",
+    "SpringBoot Notes.md",
+    "ACIRT RoadMap.md",
     "Untitled.base",
+    "System Design Alex Xu.md",
     "Notes/Alex Xu System Design Interview/Chapter 9 — Design a Web Crawler.md",
     "Notes/Alex Xu System Design Interview/Chapter 8 — Design a URL Shortener.md",
     "Notes/Alex Xu System Design Interview/Chapter 10 — Design a Notification System.md",
     "DSA.md",
-    "ACIRT RoadMap.md",
     "Notes/DSA/quickSort.md",
-    "System Design Alex Xu.md",
     "Notes/Alex Xu System Design Interview/Chapter 11 — Design a News Feed System.md",
     "Savings.md",
-    "SpringBoot Notes.md",
     "images/Pasted image 20261122231917.png",
     "images/Pasted image 20261122231938.png",
     "images/Pasted image 20261121150649.png",
