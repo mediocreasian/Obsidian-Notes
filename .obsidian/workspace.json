@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "4a54e945560f92c9",
+        "id": "eb2d8f0f5ae1225f",
         "type": "tabs",
         "children": [
           {
-            "id": "13e53e69e7067023",
+            "id": "f83b02e6c7ef36be",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "FinDoc — Bank Statement Processing Agent.md",
-                "mode": "preview",
+                "file": "Notes/FinDoc/08 - Docker and Railway Deployment.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "FinDoc — Bank Statement Processing Agent"
+              "title": "08 - Docker and Railway Deployment"
             }
           }
         ]
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 367.5
+    "width": 215.5
   },
   "right": {
     "id": "b7b1f07d78f8e3e8",
@@ -161,9 +161,9 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "FinDoc — Bank Statement Processing Agent.md",
+                "file": "Notes/FinDoc/08 - Docker and Railway Deployment.md",
                 "followCursor": true,
-                "showSearch": false,
+                "showSearch": true,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
@@ -201,18 +201,34 @@
   },
   "active": "b9078487de174bed",
   "lastOpenFiles": [
+    "Notes/FinDoc/09 - Development Roadmap.md",
+    "Notes/FinDoc/06 - MCP Tool Contracts.md",
+    "Notes/FinDoc/03 - Business Requirements.md",
+    "Notes/FinDoc/02 - System Architecture.md",
+    "Notes/FinDoc/01 - Project Overview.md",
+    "Notes/FinDoc/04 - Transaction Classification.md",
+    "Notes/FinDoc/05 - PostgreSQL Database Design.md",
+    "Notes/FinDoc/07 - Agent Architecture.md",
+    "Notes/FinDoc/08 - Docker and Railway Deployment.md",
+    "Notes/FinDoc/03 - Business Requirements 1.md",
+    "Notes/FinDoc/02 - System Architecture 1.md",
+    "Notes/FinDoc/01 - Project Overview 1.md",
+    "Notes/FinDoc/09 - Development Roadmap 1.md",
+    "Notes/FinDoc/08 - Docker and Railway Deployment 1.md",
+    "Notes/FinDoc/07 - Agent Architecture 1.md",
+    "Notes/FinDoc/06 - MCP Tool Contracts 1.md",
+    "Notes/FinDoc/05 - PostgreSQL Database Design 1.md",
+    "Notes/FinDoc/04 - Transaction Classification 1.md",
+    "Notes/FinDoc/05 - PostgreSQL Database Design.md.md",
     "FinDoc — Bank Statement Processing Agent.md",
+    "Untitled.base",
+    "Notes/FinDoc",
+    "Untitled.md",
     "SpringBoot Notes.md",
     "ACIRT RoadMap.md",
-    "Untitled.base",
     "System Design Alex Xu.md",
     "Notes/Alex Xu System Design Interview/Chapter 9 — Design a Web Crawler.md",
     "Notes/Alex Xu System Design Interview/Chapter 8 — Design a URL Shortener.md",
-    "Notes/Alex Xu System Design Interview/Chapter 10 — Design a Notification System.md",
-    "DSA.md",
-    "Notes/DSA/quickSort.md",
-    "Notes/Alex Xu System Design Interview/Chapter 11 — Design a News Feed System.md",
-    "Savings.md",
     "images/Pasted image 20261122231917.png",
     "images/Pasted image 20261122231938.png",
     "images/Pasted image 20261121150649.png",
@@ -221,21 +237,6 @@
     "images/Pasted image 20261122230427.png",
     "images/Pasted image 20261122230425.png",
     "images/Pasted image 20261122230332.png",
-    "Notes/Alex Xu System Design Interview/Chapter 1 — Scale From Zero to Millions of Users.md",
-    "Notes/Alex Xu System Design Interview/Chapter 2 — Back-of-the-Envelope Estimation.md",
-    "Notes/Alex Xu System Design Interview/Chapter 3 — A Framework for System Design Interviews.md",
-    "Notes/Alex Xu System Design Interview/Chapter 4 — Design a Rate Limiter.md",
-    "Notes/Alex Xu System Design Interview/Chapter 5 — Design Consistent Hashing.md",
-    "Notes/Alex Xu System Design Interview/Chapter 7 — Design a Unique ID Generator in Distributed Systems.md",
-    "Notes/DSA/Divide & Conquer Algorithm.md",
-    "Notes/DSA/bfs.md",
-    "Notes/DSA/dfs.md",
-    "Notes/DSA/mergeSort.md",
-    "Notes/SpringBoot/Apache Tomcat, TCP and HTTP Request Processing.md",
-    "Notes/SpringBoot/Distributed Tracing and OkHttp Trace Propagation.md",
-    "Notes/SpringBoot/Hibernate Dirty Checking & Flushing.md",
-    "Notes/SpringBoot/Hibernate Optimization - @Transactional(ReadOnly = true).md",
-    "Notes/SpringBoot/OSI Model — Understanding HTTP vs TCP.md",
     "images/Pasted image 20261106175318.png",
     "images/Pasted image 20261119225710.png",
     "Untitled",
@@ -249,7 +250,6 @@
     "Untitled.canvas",
     "Untitled 2.canvas",
     "Untitled 1.canvas",
-    "DSA/img",
-    "images/Attachments"
+    "DSA/img"
   ]
 }
