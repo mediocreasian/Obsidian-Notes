@@ -3,7 +3,9 @@
 > [!info] FinDoc · Note 05/09
 > Approved seven-table MVP scope; five-table foundation first.
 >
-> Column definitions, constraints and migrations are design proposals, not implemented or tested.
+> The five foundation tables, category seeds and indexes are implemented in
+> `src/main/resources/db/changelog/` and tested against PostgreSQL 17.12.
+> The two extension tables remain design proposals.
 > Updated 8 December 2026: approved simplified MVP design; original business requirements retained.
 >
 > Original numbered sections retained where applicable.

@@ -217,6 +217,11 @@ Docker Compose is not required as the production runtime orchestrator.
 
 ### Local Development Architecture
 
+The server repository includes a database-only `docker-compose.yml` using
+PostgreSQL 17.12. It binds port 5432 to loopback and uses a named volume.
+See the server [README](../README.md) for the current environment template,
+Maven commands and container build instructions.
+
 ```mermaid
 flowchart TD
     U[Developer]

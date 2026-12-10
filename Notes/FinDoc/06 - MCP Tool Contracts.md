@@ -3,7 +3,8 @@
 > [!info] FinDoc · Note 06/09
 > Protocol architecture and proposed foundation v1 request/response contracts.
 >
-> Pending review and implementation.
+> The versioned [Foundation v1 catalogue](../src/main/resources/contracts/mcp/v1/tools.json)
+> defines the wire schemas. Runtime discovery is limited to implemented and tested handlers.
 > Updated 8 December 2026: concrete v1 contracts for the approved five-table foundation; extension contracts deferred.
 
 Back to [[01 - Project Overview]].

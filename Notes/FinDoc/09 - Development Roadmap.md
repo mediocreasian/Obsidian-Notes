@@ -147,18 +147,25 @@ Financial dashboards and application monitoring dashboards should be treated as 
 
 ### Phase 2 — MCP Server Foundation
 
-- [ ] Create AGENTS.md.
-- [ ] Initialise Spring Boot project.
-- [ ] Configure Maven Wrapper.
-- [ ] Select compatible Spring Boot and Spring AI versions.
-- [ ] Configure Spring AI MCP Server.
-- [ ] Configure Streamable HTTP transport.
-- [ ] Configure PostgreSQL.
-- [ ] Configure local PostgreSQL Docker Compose service.
+Bootstrap verification (8 December 2026): the seven Liquibase changesets
+applied on PostgreSQL 17.12 and a restart applied none. Python MCP SDK 1.29.0
+negotiated protocol `2025-11-25`, discovered `find_categories` with the exact
+catalogue schemas, and verified a seeded category lookup and a safe domain
+error. The anonymous request returned HTTP 401. Container startup and the
+remaining financial tools and workflows still need verification.
+
+- [x] Create AGENTS.md.
+- [x] Initialise Spring Boot project.
+- [x] Configure Maven Wrapper.
+- [x] Select compatible Spring Boot and Spring AI versions.
+- [x] Configure Spring AI MCP Server.
+- [x] Configure Streamable HTTP transport.
+- [x] Configure PostgreSQL.
+- [x] Configure local PostgreSQL Docker Compose service.
 - [ ] Finalise database schema.
-- [ ] Configure Liquibase.
-- [ ] Implement five foundation table Liquibase ChangeSets and category seeds; no merchant/rule/bank tables.
-- [ ] Implement JPA entities.
+- [x] Configure Liquibase.
+- [x] Implement five foundation table Liquibase ChangeSets and category seeds; no merchant/rule/bank tables.
+- [x] Implement JPA entities.
 - [ ] Implement repositories.
 - [ ] Implement service layer.
 - [ ] Implement against the finalised foundation MCP tool contracts.
@@ -166,24 +173,24 @@ Financial dashboards and application monitoring dashboards should be treated as 
 - [ ] Implement transaction MCP tools.
 - [ ] Implement category MCP tools.
 - [ ] Implement authentication and authorisation.
-- [ ] Implement health endpoints.
+- [x] Implement health endpoints.
 - [ ] Implement structured logging.
 - [ ] Implement unit tests.
 - [ ] Implement integration tests.
-- [ ] Create multi-stage Dockerfile.
-- [ ] Create .dockerignore.
-- [ ] Create .env.example.
+- [x] Create multi-stage Dockerfile.
+- [x] Create .dockerignore.
+- [x] Create .env.example.
 - [ ] Verify Docker image build.
 - [ ] Verify Liquibase execution at container startup.
 - [ ] Document MCP tools.
 
 ### Phase 3 — MCP Integration Testing
 
-- [ ] Start PostgreSQL locally.
-- [ ] Start MCP Server locally.
-- [ ] Verify Liquibase migrations.
-- [ ] Verify Hibernate schema validation.
-- [ ] Verify MCP initialisation.
+- [x] Start PostgreSQL locally.
+- [x] Start MCP Server locally.
+- [x] Verify Liquibase migrations.
+- [x] Verify Hibernate schema validation.
+- [x] Verify MCP initialisation.
 - [ ] Verify tool discovery.
 - [ ] Verify tool invocation.
 - [ ] Verify authorised database writes.
