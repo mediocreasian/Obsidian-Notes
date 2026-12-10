@@ -209,6 +209,21 @@ Sensitive documents and credentials must also be excluded through `.gitignore`.
 
 ## 21. Local Development Architecture
 
+The chosen local runtime is Podman with Podman Compose; the Dockerfile and
+Compose configuration remain OCI/Docker-compatible for Railway.
+
+Podman 5.6.2 connectivity has since been restored.
+
+Build with `podman build --format docker -t findoc-mcp-server:local .` to retain
+the image health check.
+
+The optional Compose `server` profile has an explicit readiness health check.
+
+With an isolated synthetic volume, the server and PostgreSQL became healthy,
+MCP discovery succeeded, and data survived container replacement.
+
+This does not verify the remaining unimplemented financial operations.
+
 Docker Compose will be used for local development.
 
 Railway will independently manage the deployed services.

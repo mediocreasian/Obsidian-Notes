@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "a5e9c65085ef851b",
+        "id": "3d2138142b388ecf",
         "type": "tabs",
         "children": [
           {
-            "id": "d18c84f1a631cb9f",
+            "id": "7a6b7352dd4ed525",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
-              "state": {
-                "aFile": "Notes/FinDoc/06 - MCP Tool Contracts.md",
-                "bFile": "Notes/FinDoc/06 - MCP Tool Contracts.md",
-                "aRef": ""
-              },
-              "icon": "diff",
-              "title": "Diff: 06 - MCP Tool Contracts  (Working Tree)"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
         ]
@@ -199,17 +195,18 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "d18c84f1a631cb9f",
+  "active": "7a6b7352dd4ed525",
   "lastOpenFiles": [
-    "Notes/FinDoc/01 - Project Overview.md",
-    "Notes/FinDoc/02 - System Architecture.md",
-    "Notes/FinDoc/06 - MCP Tool Contracts.md",
-    "Notes/FinDoc/05 - PostgreSQL Database Design.md",
     "Notes/FinDoc/04 - Transaction Classification.md",
     "Notes/FinDoc/03 - Business Requirements.md",
+    "Notes/FinDoc/02 - System Architecture.md",
+    "Notes/FinDoc/01 - Project Overview.md",
+    "Notes/FinDoc/Foundation Implementation Checklist.md",
     "Notes/FinDoc/09 - Development Roadmap.md",
     "Notes/FinDoc/08 - Docker and Railway Deployment.md",
     "Notes/FinDoc/07 - Agent Architecture.md",
+    "Notes/FinDoc/06 - MCP Tool Contracts.md",
+    "Notes/FinDoc/05 - PostgreSQL Database Design.md",
     "Notes/FinDoc/01 - Project Overview 1.md",
     "Notes/FinDoc/04 - Transaction Classification 1.md",
     "Notes/FinDoc/03 - Business Requirements 1.md",
@@ -228,7 +225,6 @@
     "SpringBoot Notes.md",
     "ACIRT RoadMap.md",
     "System Design Alex Xu.md",
-    "Notes/Alex Xu System Design Interview/Chapter 9 — Design a Web Crawler.md",
     "images/Pasted image 20261122231917.png",
     "images/Pasted image 20261122231938.png",
     "images/Pasted image 20261121150649.png",

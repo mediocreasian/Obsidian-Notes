@@ -347,7 +347,26 @@ Never identify ownership solely by a masked number or text label.
 
 #### `register_account`
 
-Input: required `bankCode`, `accountIdentifierHash`, `maskedAccountNumber`, `accountName`, `accountType`, `currency`.
+Implementation status: administrator onboarding creates verified owned accounts;
+the Agent tool only returns an existing active owned account with matching
+metadata. It never creates or upgrades an account.
+
+Security discrepancy identified during review: the original v1 schemas allow
+unmasked numbers and arbitrary personal labels. A reviewer cannot authorise
+breaking changes. The user has since approved a versioned contract change:
+generate account labels from safe attributes, and initially support SGD only.
+The original v1 contract must remain unchanged; clients must coordinate on
+the new version before use. Legacy names must not be exposed. A non-destructive,
+privacy-preserving remediation plan for existing personal data requires user
+confirmation before any existing stored data is touched.
+
+The original v1 input below is historical and is not advertised by this
+implementation. The approved v2 `register_account_v2` input requires
+`bankCode`, `accountIdentifierHash`, `maskedAccountNumber`, `accountType` and
+`currency` (SGD only); it rejects `accountName`. The display label is generated
+from bank, account type and currency. `find_accounts_v2` likewise never returns
+legacy stored names. Adopt the canonical v2 catalogue and negotiate client
+compatibility before deployment.
 
 Output: `{account: Account, created: boolean}`.
 
@@ -359,7 +378,16 @@ The unique key `(bank_code, account_identifier_hash, currency)` makes identical 
 
 A conflicting account identity/type must be reviewed, not overwritten.
 
-Initial trusted account mapping is a user setup task; the Agent does not invent accounts from transfer descriptions.
+Initial trusted account mapping is a user setup task; the Agent does not invent accounts from transfer descriptions. Existing names and unsafe masked values are not changed in storage. A future remediation must be separately confirmed by the user and must not copy sensitive values into logs, tickets or new tables.
+
+Proposed remediation, pending explicit user confirmation: first inventory only
+aggregate counts in a restricted environment without exporting raw values;
+agree a backup/restore and retention plan; then review a dry-run of replacing
+legacy display names with generated labels and quarantining unsafe masks.
+Apply any approved change transactionally, verify projections and row counts,
+and retain a tested rollback path. Do not inspect, transform, erase, log or
+export existing personal data as part of this milestone. A mask that cannot be
+verified must not be reconstructed or guessed.
 
 Example (synthetic HMAC):
 
@@ -368,7 +396,6 @@ Example (synthetic HMAC):
   "bankCode": "DBS",
   "accountIdentifierHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "maskedAccountNumber": "****1234",
-  "accountName": "Example Checking",
   "accountType": "CHECKING",
   "currency": "SGD"
 }

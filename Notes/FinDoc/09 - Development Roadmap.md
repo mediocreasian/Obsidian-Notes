@@ -154,6 +154,25 @@ catalogue schemas, and verified a seeded category lookup and a safe domain
 error. The anonymous request returned HTTP 401. Container startup and the
 remaining financial tools and workflows still need verification.
 
+On 10 December 2026, `register_account` was advertised with a fail-closed
+`ACCOUNT_NOT_VERIFIED` response pending trusted onboarding.
+
+PostgreSQL-backed Maven verification passed 39 tests and the independent MCP
+client verified discovery and the denial.
+
+Podman connectivity was restored.
+
+The current server image was built in Docker format and tested using the
+optional Compose server profile against a synthetic PostgreSQL volume.
+
+Both health checks passed and the synthetic data survived container replacement.
+
+Full container acceptance remains outstanding until all tools are implemented.
+
+`find_accounts` was added and a PostgreSQL-backed MCP lookup test passed.
+
+See [[Foundation Implementation Checklist]] for remaining work.
+
 - [x] Create AGENTS.md.
 - [x] Initialise Spring Boot project.
 - [x] Configure Maven Wrapper.
