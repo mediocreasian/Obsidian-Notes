@@ -154,7 +154,7 @@ This avoids implementing CRUD for every table just because it exists.
 | Tool | Principal | Stage | Purpose |
 |---|---|---|---|
 | `find_accounts` | Agent | Core | Retrieve owned, registered accounts |
-| `register_account` | Agent (explicitly authorised) | Core | Idempotently register a verified account |
+| `register_account` | Agent | Core | Return a matching previously verified active owned account; never create |
 | `check_document_exists` | Agent | Core | Check PDF hash and processing state |
 | `register_statement_document` | Agent | Core | Register archived PDF metadata |
 | `claim_statement_document` | Agent | Core | Claim one processing attempt |
@@ -174,9 +174,9 @@ This avoids implementing CRUD for every table just because it exists.
 
 The initial implementation has 12 core tools.
 
-`register_account` is not a free-form ownership assertion: the service must verify a trusted user-approved identity/ownership configuration before registering an owned account.
+`register_account` is not a free-form ownership assertion: it is a lookup of a previously administrator-verified active owned account and never registers ownership.
 
-Until this is configured, onboard accounts through an authenticated user operation and let the Agent only look them up.
+Until trusted onboarding is configured and verified, deny registration; the separate administrator operation is the only onboarding path.
 
 Do not seed private identifiers into Liquibase.
 
@@ -212,11 +212,19 @@ Agent-facing projections omit raw account numbers, card numbers, HMAC secrets, r
 
 Redact source descriptions and references consistently; retain sufficient safe reference information for matching.
 
+Implemented server-side safety net (applied before storage to `originalDescription`, `sourceReference`, `merchantName`, review reasons and notes, whatever the Agent already redacted): card numbers (13–19 grouped digits) become `****-****-****-1234`; other standalone numbers of 9+ digits (including account numbers such as `123-456789-0`) keep the last 4 digits (`****7890`); Singapore mobile numbers become `****4567`; NRIC/FIN-style identifiers become `[ID]`. Letter-prefixed bank references (`TF…`, `FT…`, `PLPE…`, `MT…`) are kept for matching. Counterparty names are kept (needed for classification); confirmed by the user on 13 December 2026.
+
 The account HMAC itself is a protected pseudonymous identifier, not a password; avoid logging it and only expose it in scoped account lookups if needed.
 
-Input `accountIdentifierHash` is the locally computed HMAC-SHA256 hex string, not a plain account number.
+Input `accountIdentifierHash` is the locally computed SHA-256 hex string of the digits-only account number, not a plain account number (user decision, 11 December 2026; previously keyed HMAC-SHA256).
 
 ### 10.4 Response envelope and error handling
+
+User-approved REST-specific exception: the administrator OpenAPI v1
+`RegistrationResponse` may omit `error` on success; if supplied it must be
+JSON null. Administrator failure responses still require `error`. This differs
+from the original common envelope requirement and does not change MCP:
+successful MCP envelopes continue to require `error: null`.
 
 All examples in this document represent FinDoc application payloads unless explicitly marked as MCP protocol examples.
 
@@ -347,26 +355,48 @@ Never identify ownership solely by a masked number or text label.
 
 #### `register_account`
 
-Implementation status: administrator onboarding creates verified owned accounts;
-the Agent tool only returns an existing active owned account with matching
-metadata. It never creates or upgrades an account.
+The user authorised revising the pre-release v1 directly. The revised v1
+`register_account` accepts `bankCode`, `accountIdentifierHash`,
+`maskedAccountNumber`, `accountType`, `currency`; it rejects accountName and
+ownership assertions. It only returns an existing active owned account
+verified through the separate administrator operation, with `created=false`;
+it never creates, reactivates or upgrades ownership. Until onboarding is
+implemented and independently verified, deny requests that cannot be verified.
+The runtime advertises these v1 definitions directly from the catalogue.
 
-Security discrepancy identified during review: the original v1 schemas allow
-unmasked numbers and arbitrary personal labels. A reviewer cannot authorise
-breaking changes. The user has since approved a versioned contract change:
-generate account labels from safe attributes, and initially support SGD only.
-The original v1 contract must remain unchanged; clients must coordinate on
-the new version before use. Legacy names must not be exposed. A non-destructive,
-privacy-preserving remediation plan for existing personal data requires user
-confirmation before any existing stored data is touched.
+Explicit approved deviation from the still-unchanged `AGENTS.md` section 8:
+the pre-release v1 `register_account` request no longer accepts `accountName`;
+the user expressly authorised server-generated generic labels instead. The
+same decision applies to administrator onboarding. Recorded in AGENTS.md
+section 12 (resolved decisions).
 
-The original v1 input below is historical and is not advertised by this
-implementation. The approved v2 `register_account_v2` input requires
-`bankCode`, `accountIdentifierHash`, `maskedAccountNumber`, `accountType` and
-`currency` (SGD only); it rejects `accountName`. The display label is generated
-from bank, account type and currency. `find_accounts_v2` likewise never returns
-legacy stored names. Adopt the canonical v2 catalogue and negotiate client
-compatibility before deployment.
+Initial account onboarding and account reads support SGD only; this is not a
+claim that every statement or original FX currency is SGD. Unsupported account
+currencies must be rejected, not converted or silently assumed. A new or
+legacy non-SGD account cannot be onboarded, returned by account lookup, or
+used for new finalisation in this initial account scope. Preserve its existing
+rows without conversion, deletion, or mutation. Historical transaction reads
+are not redefined by the account restriction: the existing transaction schemas
+allow non-SGD `currency`, and any already-authorised historical records must
+retain their actual currency without conversion. Whether such reads should be
+restricted pending a verified legacy authorisation policy is a material open
+decision; no implementation is authorised on this unresolved point.
+Superseded on 11 December 2026: the user's statements are all SGD, so the
+scope is SGD only for accounts, statements and transaction `currency`; any
+other transaction currency is rejected. A foreign amount shown on a row (e.g. `USD 20.00` on an SGD-billed card purchase) is kept only as informational `originalAmount`/`originalCurrency`; it is never used for totals, reconciliation or reporting, and nothing is converted.
+
+Input masks are exactly four asterisks followed by four digits; they are display
+only, not identity or ownership evidence. Labels are generated as
+`BANK TYPE CURRENCY` with underscores in the type replaced by spaces, using
+that exact account's bank, type and currency; conditional schemas enforce the
+relationship and service/output validation must independently enforce it. Stored
+legacy names are never projected. For lookup, unsafe legacy masks are projected
+only as `****`, never reconstructed; unsupported-currency legacy accounts
+must not be returned through this SGD-only contract. Registration cannot
+match an unsafe legacy mask and must fail closed without repair. Audit and
+remediation require separate approval. HMAC hex inputs accept either case;
+normalize to lowercase before matching or inserting. Never log the hash.
+Identifier normalization: digits only (spaces and hyphens removed), then SHA-256.
 
 Output: `{account: Account, created: boolean}`.
 
@@ -374,7 +404,7 @@ Ownership is assigned by the server from trusted onboarding approval; `isOwned` 
 
 Validate bank/type/currency and HMAC format.
 
-The unique key `(bank_code, account_identifier_hash, currency)` makes identical registrations idempotent.
+The unique key `(bank_code, normalized account_identifier_hash, currency)` makes compatible administrator registrations idempotent, including concurrent requests. Existing type or mask mismatch, inactive or unverified ownership is a conflict; never overwrite or upgrade. Agent registration returns ACCOUNT_NOT_VERIFIED when there is no eligible owned active account and INVALID_ARGUMENT for conflicting metadata, without revealing protected values.
 
 A conflicting account identity/type must be reviewed, not overwritten.
 
@@ -443,6 +473,8 @@ Identical hash and compatible metadata return the existing canonical document/st
 
 Conflicting immutable metadata return `DOCUMENT_CONFLICT`; an orphan file is handled by the Agent's recovery workflow.
 
+Implementation notes: the storage key must start with `BANK/YYYY/MM/` for the request's bank and statement month, with no empty, `.` or `..` segments, backslashes or control characters. Immutable metadata compared on retry: bank, type, statement date, storage key, file size and page count; `originalFilename` and `parserVersion` are descriptive and not compared. A storage key already used by a different hash is `DOCUMENT_CONFLICT`. Files over 25 MB or 100 pages return `PAYLOAD_TOO_LARGE`.
+
 Example (synthetic PDF):
 
 ```json
@@ -483,7 +515,7 @@ Update only if current status is `PROCESSING` and attempt matches.
 
 The same previously applied failure/review update may return the existing state; never mutate a new attempt or completed document.
 
-No free-form stack traces or raw financial content in error codes.
+No free-form stack traces or raw financial content in error codes. The server enforces uppercase codes (`[A-Z][A-Z0-9_]*`, max 100), e.g. `PARSE_FAILED`.
 
 No `COMPLETED` through this tool.
 
@@ -663,7 +695,14 @@ Response `data`:
 
    Serialize competing finalisations for the same account by locking account rows in consistent ID order.
 
-   Exact overlap policy for unknown start dates remains subject to parser testing.
+   Overlap policy (user decision, 11 December 2026): a section's coverage is its period, or without
+   `periodStart` from its earliest posting/transaction date to `periodEnd`. No overlap with the account's
+   statements from other documents: insert. A section with `periodStart` that fully covers every overlapping
+   statement replaces them (their transactions and statement rows are deleted, never merged), unless any of
+   their rows has a MANUAL/CONFIRMED classification. Any overlap without `periodStart`, a partial overlap,
+   an overlapping statement of unknown start, or manual corrections returns `OVERLAPPING_STATEMENT` and the
+   document is held as `REQUIRES_REVIEW`. A replaced document stays COMPLETED with fewer (possibly zero)
+   statements, so `get_statement_document` allows `statementCount: 0`.
 4. Validate unique source rows within each section, bounds, dates, positive/zero amounts, optional FX pairs and safe descriptions.
 
    Do not restrict actual purchase dates to statement month; late postings may be valid.
@@ -697,6 +736,8 @@ A financially reconciled document can be COMPLETED with classification review it
 
 A failed reconciliation rolls back the financial writes and records failure/review in a separate committed transaction, conditional on the same processing attempt.
 
+Implemented outcome mapping: `OVERLAPPING_STATEMENT` sets REQUIRES_REVIEW; `RECONCILIATION_FAILED`, `INVALID_ARGUMENT`, `CATEGORY_NOT_ACTIVE`, `ACCOUNT_NOT_VERIFIED` and `PAYLOAD_TOO_LARGE` set FAILED (stored as `lastErrorCode`); `STALE_ATTEMPT`, `NOT_FOUND` and `INVALID_STATUS_TRANSITION` change nothing. Statement and transaction `currency` must be SGD. An `EXPENSE` row cannot use an INCOME category, nor an `INCOME` row an EXPENSE category.
+
 Unexpected transient failures may leave the document PROCESSING until recovery; never claim success before commit.
 
 A repeated finalisation of a completed document with the matching attempt returns the existing summary (`alreadyCompleted: true`) and never overwrites the committed records.
@@ -723,6 +764,8 @@ Date range is inclusive and uses `COALESCE(transaction_date, posting_date)`; def
 
 Proposed maximum date span 366 days per request when a date range is supplied; page through longer history explicitly.
 
+Implemented: the span is inclusive (a full leap year is allowed), `dateFrom` must not be after `dateTo`, `currency` may only be `SGD`, and money is returned as plain decimal strings (e.g. `"17.0000"`).
+
 Only return committed, authorised records from completed documents by default.
 
 Output: `Page<Transaction>`.
@@ -742,6 +785,8 @@ Only updates classification/merchant fields, never financial source facts, accou
 Reject updates of MANUAL or CONFIRMED classification, invalid category/financial type combination and stale version.
 
 Do not clear a review reason except when review is resolved.
+
+Implemented: the row is locked and `expectedVersion` checked (`VERSION_CONFLICT` otherwise); the response carries the incremented version. A row of `UNKNOWN` purpose must stay `REQUIRES_REVIEW` until the user resolves its type. `merchantName` null keeps the existing value.
 
 Retrying after an uncertain response requires `get_transaction` or a scoped read to verify the result; no blind overwrites.
 
@@ -773,7 +818,7 @@ Names max 100, description max 500; reason bounded to a proposed 1000 chars.
 
 Server sets `source=AGENT`, `status=PROPOSED`, `approvedAt=null`.
 
-Existing same-code compatible proposal or category returns existing record; conflicts return INVALID_ARGUMENT.
+Existing same-code compatible proposal or category returns existing record; conflicts return INVALID_ARGUMENT. Compatible means the same `categoryType` and the same `categoryName` ignoring case and surrounding whitespace; description and reason are not compared. The existing record is returned whatever its status (a rejected proposal stays REJECTED). Concurrent identical proposals resolve through the `category_code` unique constraint.
 
 Rejected/inactive categories are not silently reactivated.
 
@@ -818,9 +863,9 @@ Do not rely on an Agent-supplied `approved=true` field.
 
 | Operation | Required arguments | Behaviour |
 |---|---|---|
-| review_category_proposal | categoryId, decision APPROVE/REJECT | Atomic PROPOSED → ACTIVE/REJECTED; set approval timestamp on approval; retain proposal |
-| review_transaction | transactionId, expectedVersion, transactionType, categoryId (nullable for excluded types), optional merchantName/review note | Validate purpose/direction/category, set MANUAL and CONFIRMED, preserve source data |
-| recover_document | documentId, expectedProcessingAttempt | Explicitly authorise retry of REQUIRES_REVIEW or recover a stopped PROCESSING attempt to FAILED |
+| review_category_proposal | categoryId, decision APPROVE/REJECT | Atomic PROPOSED → ACTIVE/REJECTED; set approval timestamp on approval; retain proposal. Implemented as `POST /admin/v1/categories/{categoryId}/review` (OpenAPI `reviewCategoryProposal`). Repeating the applied decision returns 200 unchanged; other transitions and SYSTEM/MANUAL categories return 409 `INVALID_STATUS_TRANSITION`; unknown ID returns 404. |
+| review_transaction | transactionId, expectedVersion, transactionType, categoryId (nullable for excluded types), optional merchantName/review note | Validate purpose/direction/category, set MANUAL and CONFIRMED, preserve source data. Implemented as `POST /admin/v1/transactions/{transactionId}/review` (OpenAPI `reviewTransaction`): EXPENSE/BANK_FEE/INTEREST_CHARGE must be debits and INCOME/REFUND/CASHBACK/INTEREST_INCOME credits (400); EXPENSE/UNKNOWN need a category; stale version or inactive category is 409. The review note is stored as `reviewReason`. |
+| recover_document | documentId, expectedProcessingAttempt | Explicitly authorise retry of REQUIRES_REVIEW or recover a stopped PROCESSING attempt to FAILED. Implemented as `POST /admin/v1/documents/{documentId}/recover` (OpenAPI `recoverDocument`); attempt mismatch is 409 `STALE_ATTEMPT`, PENDING/COMPLETED are 409 `INVALID_STATUS_TRANSITION`, repeating on an already FAILED attempt returns 200. |
 | register_verified_account | Account registration data and user-verified ownership | Set ownership from authenticated onboarding, not model inference |
 
 User review of financially reconciled transactions does not change statement balances.
@@ -966,9 +1011,14 @@ No new tables or mandatory merchant intelligence dependencies.
 
 The exact SDK versions, authentication implementation, trusted account onboarding, overlap policy, and production limits remain to be validated.
 
-These contracts are not generated JSON Schema files and have not been implemented or integration-tested.
+The version-controlled JSON Schema catalogue exists and the revised v1 account
+contracts passed independent review. `find_categories`, `propose_category`, `find_accounts`, `register_account`,
+the five document lifecycle tools, `finalise_statement_document`,
+`find_transactions`, `update_transaction_category`, administrator onboarding,
+category review, document recovery and transaction review are implemented
+against v1 (all 12 foundation tools). Convenience reads (§10.12) remain deferred.
 
-Next: review this contract baseline, then create `AGENTS.md` for `findoc-mcp-server` referencing Notes 03–06 and 08.
+Next: see `Foundation Implementation Checklist.md` for the remaining milestones.
 
 Build only the five-table foundation, Liquibase and core tool operations; use an independent MCP client to verify them before developing the Python Agent.
 
