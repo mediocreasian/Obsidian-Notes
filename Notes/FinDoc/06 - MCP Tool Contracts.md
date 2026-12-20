@@ -364,11 +364,11 @@ it never creates, reactivates or upgrades ownership. Until onboarding is
 implemented and independently verified, deny requests that cannot be verified.
 The runtime advertises these v1 definitions directly from the catalogue.
 
-Explicit approved deviation from the still-unchanged `AGENTS.md` section 8:
-the pre-release v1 `register_account` request no longer accepts `accountName`;
-the user expressly authorised server-generated generic labels instead. The
-same decision applies to administrator onboarding. Recorded in AGENTS.md
-section 12 (resolved decisions).
+Approved deviation from the original v1 draft: the pre-release v1
+`register_account` request no longer accepts `accountName`; the user expressly
+authorised server-generated generic labels instead. The same decision applies
+to administrator onboarding. Recorded in `Foundation Implementation
+Checklist.md`, "Approved decisions".
 
 Initial account onboarding and account reads support SGD only; this is not a
 claim that every statement or original FX currency is SGD. Unsupported account
@@ -693,7 +693,7 @@ Response `data`:
 
    Same-period or uncertain overlap goes to review; do not automatically merge or discard matching merchant/date/amount rows.
 
-   Serialize competing finalisations for the same account by locking account rows in consistent ID order.
+   Serialize competing finalisations for the same account by locking account rows in consistent (ascending UUID) order, after the document row lock, so concurrent finalisations cannot deadlock.
 
    Overlap policy (user decision, 11 December 2026): a section's coverage is its period, or without
    `periodStart` from its earliest posting/transaction date to `periodEnd`. No overlap with the account's
@@ -736,7 +736,7 @@ A financially reconciled document can be COMPLETED with classification review it
 
 A failed reconciliation rolls back the financial writes and records failure/review in a separate committed transaction, conditional on the same processing attempt.
 
-Implemented outcome mapping: `OVERLAPPING_STATEMENT` sets REQUIRES_REVIEW; `RECONCILIATION_FAILED`, `INVALID_ARGUMENT`, `CATEGORY_NOT_ACTIVE`, `ACCOUNT_NOT_VERIFIED` and `PAYLOAD_TOO_LARGE` set FAILED (stored as `lastErrorCode`); `STALE_ATTEMPT`, `NOT_FOUND` and `INVALID_STATUS_TRANSITION` change nothing. Statement and transaction `currency` must be SGD. An `EXPENSE` row cannot use an INCOME category, nor an `INCOME` row an EXPENSE category.
+Implemented outcome mapping: `OVERLAPPING_STATEMENT` sets REQUIRES_REVIEW; `RECONCILIATION_FAILED`, `INVALID_ARGUMENT`, `CATEGORY_NOT_ACTIVE`, `ACCOUNT_NOT_VERIFIED` and `PAYLOAD_TOO_LARGE` set FAILED (stored as `lastErrorCode`); `STALE_ATTEMPT`, `NOT_FOUND` and `INVALID_STATUS_TRANSITION` change nothing. A successful finalisation clears `lastErrorCode`, so a COMPLETED document never reports an earlier attempt's error (user decision, 19 December 2026). A stored error code is never empty (database constraint, changeset 008). Statement and transaction `currency` must be SGD. An `EXPENSE` row cannot use an INCOME category, nor an `INCOME` row an EXPENSE category.
 
 Unexpected transient failures may leave the document PROCESSING until recovery; never claim success before commit.
 
@@ -996,6 +996,14 @@ Do not couple extraction to these features.
 | Decimal and foreign currency fields | Exact values preserved; no float rounding |
 | Large/unbounded search | Limits enforced; deterministic pagination |
 | Sensitive descriptions | Sanitised before persistence/output/logging |
+| Contract files and examples | Valid JSON Schema 2020-12, unique tool names, every example validates |
+| Discovered tools/list vs catalogue | Implemented definitions match `tools.json`; no duplicate or unexpected tools |
+| tools/call contract | Malformed or unknown write fields rejected before any write; structured output conforms to the output schema |
+| Administrator REST | Requests, responses, status codes and security conform to `openapi.yaml` |
+| Empty database startup and restart | Liquibase succeeds, Hibernate validates, seeds not duplicated |
+| Zero-activity section | Accepted only with zero totals and opening = closing |
+| Invalid enum, precision, currency or missing date | Rejected safely; no fabricated data |
+| Container startup | Image builds, process runs non-root, health check passes, database data persists |
 
 Use synthetic/anonymised fixtures only, and integration-test with PostgreSQL and real MCP transport.
 
@@ -1024,8 +1032,41 @@ Build only the five-table foundation, Liquibase and core tool operations; use an
 
 Do not mark the roadmap's contract approval or implementation items complete until actually approved or tested.
 
+### 10.19 Contract authoring rules
+
+Detailed contract-first rules (summarised in `AGENTS.md`):
+
+- `tools.json` is a FinDoc-owned catalogue, not an MCP standard. Each entry holds the tool name, description,
+  input schema and successful structured-output schema; it covers the 12 foundation tools only.
+- State required/optional fields, nullability, enums, date and UUID formats, decimal-string constraints,
+  pagination limits and envelopes explicitly. Reject unknown write fields in the schema.
+- Schemas use JSON Schema 2020-12, are self-contained per tool (no remote references at runtime) and
+  describe the real envelope (`success`, `data`, `error`), not a bare DTO. Domain error envelopes and the
+  `isError` versus protocol/transport error distinction are documented and tested separately.
+- Validate arguments against the input schema before mapping to DTOs, and successful results against the
+  output schema. Business invariants, authentication and authorisation are enforced in Java; schemas
+  cannot check reconciliation, ownership or database state.
+- Register tools programmatically from the catalogue. `@McpTool`, `@Tool`, Swagger annotations and
+  reflection-generated schemas are never the source of truth; generated code must not redefine a
+  contract. Use the SDK's MCP transport, not a custom JSON-RPC implementation.
+- Fail fast on malformed entries, duplicate names or missing handlers; advertise only implemented and
+  tested tools.
+- If the pinned SDK cannot support a required contract feature, raise the incompatibility rather than
+  switching to code-first generation or weakening the schema.
+- Administrator REST: `openapi.yaml` (OpenAPI 3.1) defines paths, operation IDs, schemas, status codes,
+  errors and security before controllers change. No springdoc annotation scanning as the contract source;
+  MCP tools never appear as REST paths, and no financial write or user-only endpoint is available to the
+  Agent credential. Add no endpoints, Swagger UI or generator unless a milestone needs them.
+- Compatibility: preserve tool names and field semantics; breaking changes need explicit approval and a
+  coordinated change with `findoc-agent`, which keeps a pinned copy of `tools.json` and checks discovery
+  at runtime. The FinDoc contract version is distinct from the negotiated MCP protocol revision. Contract
+  validation runs in Maven verification and CI. No separate contract repository, registry or gateway.
+
 ### Protocol references
 
+- [Spring AI — Streamable HTTP MCP server](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-streamable-http-server-boot-starter-docs.html)
+- [Spring AI — MCP server annotations](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-server.html) — reference only; FinDoc does not use annotation registration.
+- [MCP Python SDK — protocol types](https://py.sdk.modelcontextprotocol.io/api/mcp_types/)
 - [MCP Java SDK server documentation](https://java.sdk.modelcontextprotocol.io/v2.2.0/server/) — schema validation and tool error conventions; reference only, not a selected dependency version.
 - [MCP TypeScript SDK client tool calls](https://ts.sdk.modelcontextprotocol.io/v2/clients/calling) — checking tool errors and structured results; reference for protocol behaviour, not a FinDoc runtime dependency.
 

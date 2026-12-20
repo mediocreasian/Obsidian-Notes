@@ -296,7 +296,7 @@ One row per physical PDF, not per account.
 | processing_status | VARCHAR(30) | No | PENDING, PROCESSING, COMPLETED, FAILED, REQUIRES_REVIEW |
 | processing_attempts | INTEGER | No | Default 0, nonnegative |
 | parser_version | VARCHAR(50) | Yes | Parser version |
-| last_error_code | VARCHAR(100) | Yes | Sanitised error code |
+| last_error_code | VARCHAR(100) | Yes | Sanitised error code; never empty (changeset 008); cleared on completion |
 | processed_at | TIMESTAMPTZ | Yes | Successful finalisation time |
 
 Unique: `file_hash`, `storage_key`.
@@ -645,15 +645,16 @@ src/main/resources/db/changelog/
     ├── 005-create-transactions.yaml
     ├── 006-seed-categories.yaml
     ├── 007-create-foundation-indexes.yaml
-    ├── 008-create-transaction-links.yaml
-    ├── 009-create-recurring-transactions.yaml
-    ├── 010-add-transaction-recurring-reference.yaml
-    └── 011-create-reporting-views.yaml
+    ├── 008-last-error-code-not-blank.yaml
+    ├── 009-create-transaction-links.yaml
+    ├── 010-create-recurring-transactions.yaml
+    ├── 011-add-transaction-recurring-reference.yaml
+    └── 012-create-reporting-views.yaml
 ```
 
-001–007 are the foundation.
+001–008 are the foundation (008, added 19 December 2026, forbids empty `last_error_code`).
 
-008–011 are introduced when the MVP extension is implemented; they are not required for the first ingestion milestone.
+009–012 are introduced when the MVP extension is implemented; they are not required for the first ingestion milestone.
 
 No bank seeding or merchant/rule migrations.
 

@@ -735,6 +735,36 @@ Future ingestion methods should reuse the same workflow.
 
 ---
 
+## Implementation status (13 December 2026)
+
+What `findoc-agent` actually implements; where it differs from the proposals above, this section wins.
+Progress and decisions in detail: `findoc-agent/docs/Agent Implementation Checklist.md`.
+
+- **Banks:** DBS/POSB consolidated statements end to end (user decision: one bank first). Citibank later.
+- **Archive naming** (supersedes `{document_type}-{document_id}.pdf`): `{BANK}/{YYYY}/{MM}/{type}-{sha256}.pdf`,
+  e.g. `DBS/2026/10/consolidated-<sha256>.pdf`. The server assigns the document ID only after registration,
+  so the file hash names the archive: known in advance, identical on retries, collision-safe. Files are
+  created exclusively and never overwritten; orphans are listed, never deleted automatically.
+- **Upload API:** contract-first OpenAPI (`contracts/openapi/v1/openapi.yaml`); static `AGENT_API_TOKEN`
+  until Keycloak; an upload is processed in the same request; `POST /api/v1/documents/{id}/process` retries.
+- **DBS parsing:** column positions decide withdrawal or deposit; every running balance, carry-forward,
+  section total and the page 1 summary are reconciled before anything is sent. `periodStart` is null
+  (not printed on the statement).
+- **Masking:** the Agent applies the server's redaction rules before sending (real DBS statements print
+  full card numbers). Counterparty names are kept (user confirmed).
+- **Merchants and categories (Note 04 order):** deterministic merchant clean-up stored as `merchantName`;
+  operator rules file (`CLASSIFICATION_RULES_PATH`) with exact-amount overrides and effective dates;
+  confirmed history reused only when all confirmed purchases at a merchant agree; then the LLM.
+- **LLM:** one adapter for any OpenAI-compatible Chat Completions endpoint over plain HTTP (no SDK).
+  Gemini by default (`gemini-3.5-flash-lite`; `gemini-3.8-flash` was too slow), via Google's
+  OpenAI-compatible endpoint. Only card/NETS purchases are sent, as cleaned merchant names and amounts;
+  answers are validated against active expense categories; failures leave rows for review. LLM results
+  are `CLASSIFIED` with source `LLM`. No new-category proposals yet.
+- **Free tier:** testing uses Gemini's free tier with synthetic merchants only; before real statements,
+  enable billing or use a local model (open decision).
+
+---
+
 ## Related notes
 
 - [[01 - Project Overview]]

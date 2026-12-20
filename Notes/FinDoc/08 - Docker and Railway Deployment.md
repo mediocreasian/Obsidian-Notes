@@ -712,6 +712,51 @@ The MCP Server should remain stateless so that it can be scaled independently wh
 
 ---
 
+## Implementation status (13 December 2026)
+
+Where the implementation differs from the proposals above, this section wins.
+
+- **Agent image:** `python:3.13.17-slim` (supersedes the Python 3.12 proposal), single stage, runtime
+  dependencies at exact versions from `constraints.txt`, non-root `findoc`, `/data` volume.
+- **Agent health:** `/health/live` (process up; container health check via
+  `python -m findoc_agent.healthcheck`) and `/health/ready` (storage writable, MCP Server reachable with the
+  pinned catalogue). Supersedes the single `/health` proposal.
+- **Local Compose:** each repository keeps its own Compose file (user decision). The Agent's
+  `docker-compose.yml` joins the server stack's network (`findoc-mcp-server_default`) and reaches the
+  server as `http://server:8080/mcp`. Start the server stack, then the Agent.
+- **Verified locally with Podman:** both containers healthy, end-to-end processing through the Agent
+  container, archive kept across container replacement, graceful shutdown.
+- **Railway (planned, consistent with section 23):** Railway builds each service from its GitHub
+  repository's Dockerfile; no external registry. **Wait for CI** is enabled so a push deploys only after
+  the repository's GitHub Actions pass (the server has `verify.yml`; the Agent will get a unit-test
+  workflow). GHCR was considered and not chosen: deploying private registry images needs Railway's Pro
+  plan, and pinned builds already make Railway's build match the local one. Proposed order: process the
+  real DBS statement locally first, then deploy.
+- **Railway Infrastructure as Code (18 December 2026, user decision; not yet applied):** the services,
+  databases, volume and variables are declared in TypeScript (`.railway/railway.ts`, Railway's
+  recommended IaC language) instead of the dashboard, one named partial per repository: `server` owns
+  `findoc-postgres`, `keycloak-postgres`, `keycloak` and `findoc-mcp-server`; `agent` owns `findoc-agent` and the
+  `agent-data` volume. `staging` and `production` are Railway environments of one project. Applied from
+  the CLI (`railway config plan` / `apply`); Railway does not read `.railway/` during deploys. Each
+  repository's `.railway/README.md` has the steps.
+- **Keycloak (18 December 2026):** a fifth service with its own PostgreSQL instance (section 23 listed
+  four). Public domain (token endpoint); the MCP Server stays private and fetches signing keys over private
+  networking. `KC_HOSTNAME` is the public URL, which tokens carry as their issuer. `KEYCLOAK_ISSUER_URI`
+  therefore names the public domain, but it is only compared with the token's `iss` claim; Railway's egress
+  warning on it is a false positive. Connections use `KEYCLOAK_JWK_SET_URI` (private).
+- **Keycloak memory (19 December 2026):** Keycloak sizes its heap as a share of the memory the container
+  can see (initial 50%, max 70%). On Railway that is the plan's whole memory limit, so the JVM tried to
+  reserve about 12 GB and crashed at startup. `JAVA_OPTS_KC_HEAP=-Xms256m -Xmx768m` fixes the heap in
+  `railway.ts` and Compose.
+- **Secrets:** generated per environment by Railway (`${{secret(n)}}`), unsealed so the Agent can reference
+  `MCP_AUTH_TOKEN` and the operator can read the client secrets; the LLM key is set once and kept with
+  `preserve()`. Nothing secret is in Git.
+- **Agent volume permissions:** Railway mounts volumes as root, so the Agent runs with
+  `RAILWAY_RUN_UID=0` on Railway (non-root locally). The Agent Dockerfile has no `VOLUME` instruction,
+  which Railway's builder rejects. **Wait for CI** is still set in the dashboard.
+
+---
+
 ## Related notes
 
 - [[01 - Project Overview]]

@@ -188,3 +188,16 @@ Present the minimal architecture, dependency choices, configuration, contract-va
 If server reference files are not accessible, identify exactly which are missing; do not manufacture their contents from the notes.
 
 This handoff proposes an implementation order and acceptance criteria, not a claim that any Python Agent code has been written or tested.
+
+## Implementation status (13 December 2026)
+
+- **Order changed by the user:** one bank end to end first, DBS before Citibank. Completed: Milestone 1
+  (embedded MCP client), 2 (upload, archive, register), 3 (DBS consolidated end to end), 5 (categorisation
+  with rules, history and an LLM) and C (Agent container). Next: B (the user's real DBS statement, after
+  the privacy review), then Railway deployment, then Citibank.
+- Decisions from section 8 now settled: Python 3.13 with pip/venv and exact pins; pinned catalogue with
+  provenance and drift checks; upload API, its token, archive naming and orphan handling; counterparty
+  names may be stored; Gemini as the first LLM provider through an OpenAI-compatible adapter.
+- Still open: whether names may be sent to an external LLM; LLM tier for real data; retention, backup and
+  restore; recurring evidence thresholds.
+- Details: `findoc-agent/docs/Agent Implementation Checklist.md`.
