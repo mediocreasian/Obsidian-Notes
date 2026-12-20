@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Alex Xu System Design Interview/Chapter 11 — Design a News Feed System.md",
+                "file": "Savings.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Chapter 11 — Design a News Feed System"
+              "title": "Savings"
             }
           }
         ]
@@ -83,7 +83,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 215.5
+    "width": 215.5,
+    "collapsed": true
   },
   "right": {
     "id": "b7b1f07d78f8e3e8",
@@ -161,7 +162,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Notes/FinDoc/08 - Docker and Railway Deployment.md",
+                "file": "Savings.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -199,10 +200,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "d0f45e8d532f3b7a",
+  "active": "b9078487de174bed",
   "lastOpenFiles": [
-    "Notes/Alex Xu System Design Interview/Chapter 10 — Design a Notification System.md",
+    "DSA.md",
     "Notes/Alex Xu System Design Interview/Chapter 11 — Design a News Feed System.md",
+    "Notes/Alex Xu System Design Interview/Chapter 10 — Design a Notification System.md",
     "Notes/FinDoc/08 - Docker and Railway Deployment.md",
     "Notes/FinDoc/10 - Python Agent Implementation Handoff.md",
     "Notes/FinDoc/Foundation Implementation Checklist.md",
@@ -228,7 +230,6 @@
     "FinDoc — Bank Statement Processing Agent.md",
     "Untitled.base",
     "Notes/FinDoc",
-    "Untitled.md",
     "images/Pasted image 20261122231917.png",
     "images/Pasted image 20261122231938.png",
     "images/Pasted image 20261121150649.png",
