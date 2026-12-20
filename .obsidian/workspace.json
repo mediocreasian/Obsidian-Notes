@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "3d2138142b388ecf",
+        "id": "fa7532a6a5b16238",
         "type": "tabs",
         "children": [
           {
-            "id": "7a6b7352dd4ed525",
+            "id": "d0f45e8d532f3b7a",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/FinDoc/01 - Project Overview.md",
+                "file": "Notes/Alex Xu System Design Interview/Chapter 11 — Design a News Feed System.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01 - Project Overview"
+              "title": "Chapter 11 — Design a News Feed System"
             }
           }
         ]
@@ -199,14 +199,16 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "7a6b7352dd4ed525",
+  "active": "d0f45e8d532f3b7a",
   "lastOpenFiles": [
-    "Notes/FinDoc/02 - System Architecture.md",
-    "Notes/FinDoc/01 - Project Overview.md",
-    "Notes/FinDoc/Foundation Implementation Checklist.md",
-    "Notes/FinDoc/10 - Python Agent Implementation Handoff.md",
-    "Notes/FinDoc/09 - Development Roadmap.md",
+    "Notes/Alex Xu System Design Interview/Chapter 10 — Design a Notification System.md",
+    "Notes/Alex Xu System Design Interview/Chapter 11 — Design a News Feed System.md",
     "Notes/FinDoc/08 - Docker and Railway Deployment.md",
+    "Notes/FinDoc/10 - Python Agent Implementation Handoff.md",
+    "Notes/FinDoc/Foundation Implementation Checklist.md",
+    "Notes/FinDoc/09 - Development Roadmap.md",
+    "Notes/FinDoc/01 - Project Overview.md",
+    "Notes/FinDoc/02 - System Architecture.md",
     "Notes/FinDoc/07 - Agent Architecture.md",
     "Notes/FinDoc/06 - MCP Tool Contracts.md",
     "Notes/FinDoc/05 - PostgreSQL Database Design.md",
@@ -227,8 +229,6 @@
     "Untitled.base",
     "Notes/FinDoc",
     "Untitled.md",
-    "SpringBoot Notes.md",
-    "ACIRT RoadMap.md",
     "images/Pasted image 20261122231917.png",
     "images/Pasted image 20261122231938.png",
     "images/Pasted image 20261121150649.png",
